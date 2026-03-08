@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap Diff Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Sitemap Diff Tool</h1>
+            <p>Compare two sitemap.xml files to find added and removed URLs.</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="file-drop-area" id="old-sitemap-drop">
+                    <span class="file-label">Old Sitemap</span>
+                    <input type="file" id="old-sitemap" accept=".xml" class="file-input">
+                    <div class="file-msg">Drag & Drop or Click to Upload</div>
+                    <div class="file-name" id="old-file-name"></div>
+                </div>
+
+                <div class="file-drop-area" id="new-sitemap-drop">
+                    <span class="file-label">New Sitemap</span>
+                    <input type="file" id="new-sitemap" accept=".xml" class="file-input">
+                    <div class="file-msg">Drag & Drop or Click to Upload</div>
+                    <div class="file-name" id="new-file-name"></div>
+                </div>
+            </div>
+
+            <button id="process-btn" class="primary-btn" disabled>Compare Sitemaps</button>
+
+            <div class="downloads-section hidden" id="downloads-section">
+                <h3>Parsed CSVs</h3>
+                <div class="csv-links">
+                    <a id="download-old-csv" class="download-link" download="old_sitemap.csv">Download Old Sitemap
+                        CSV</a>
+                    <a id="download-new-csv" class="download-link" download="new_sitemap.csv">Download New Sitemap
+                        CSV</a>
+                </div>
+            </div>
+
+            <div class="results-section hidden" id="results-section">
+                <h2>Comparison Results</h2>
+                <div id="results-content" class="results-content"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
